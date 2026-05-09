@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "1002472528934",
+    "project_id": "doktamazao",
+    "storage_bucket": "doktamazao.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1002472528934:android:d111630242c238d86b5ae7",
+        "android_client_info": {
+          "package_name": "com.example.doktamazao"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAA8e43fM08mr7UYJUUkERcME4NA2GR9DM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
+

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dokta Mazao Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        body { margin:0; padding:0; }
+        #map { width:100vw; height:100vh; }
+    </style>
+</head>
+<body>
+<div id="map"></div>
+<script>
+    // Default centre (Nairobi)
+    var map = L.map('map').setView([-1.2921, 36.8219], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    var userMarker;
+    // Function to update user location marker
+    function setUserLocation(lat, lng) {
+      if (userMarker) map.removeLayer(userMarker);
+      userMarker = L.circleMarker([lat, lng], {
+        color: '#2E7D32',
+        fillColor: '#4CAF50',
+        fillOpacity: 0.8,
+        radius: 8
+      }).addTo(map).bindPopup('You are here');
+      map.panTo([lat, lng]);
+    }
+
+    // Function to add shop markers
+    function setShops(shopsJson) {
+      var shops = JSON.parse(shopsJson);
+      shops.forEach(function(shop) {
+        var marker = L.marker([shop.lat, shop.lng]).addTo(map);
+        var popupText = '<b>' + shop.name + '</b><br>';
+        if (shop.address) popupText += shop.address + '<br>';
+        if (shop.rating) popupText += 'Rating: ' + shop.rating;
+        marker.bindPopup(popupText);
+      });
+    }
+</script>
+</body>
+</html>
